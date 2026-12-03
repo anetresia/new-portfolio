@@ -1,0 +1,173 @@
+.projects-basket {
+  background: radial-gradient(ellipse at 50% 46%, #30241f 0, #1b1716 34%, transparent 69%);
+}
+.basket-stage { position: relative; margin-inline: auto; }
+.basket-heading { position: relative; z-index: 1; text-align: center; }
+.basket-heading h2 { margin-bottom: .55rem; }
+.basket-hint { display: flex; justify-content: center; align-items: center; gap: .65rem; color: var(--accent); }
+.basket-hint span { width: 13px; height: 20px; border: 1px solid; border-radius: 12px; position: relative; }
+.basket-hint span::after { content: ''; position: absolute; inset: 4px 5px auto; height: 5px; background: currentColor; }
+.basket-vessel { position: relative; width: min(36rem, 90vw); height: 10rem; margin: 1rem auto 2rem; pointer-events: none; }
+.basket-shadow { position: absolute; inset: auto 13% 0; height: 18%; border-radius: 50%; background: #000b; filter: blur(15px); }
+.basket-woven {
+  position: absolute; inset: 18% 12% 10%; border: 2px solid #9e704d;
+  border-top: 9px solid #b48a63; border-radius: 20% 20% 37% 37% / 14% 14% 55% 55%;
+  background:
+    linear-gradient(110deg, #21110baa, transparent 40%, #21110b99),
+    repeating-linear-gradient(0deg, #321d14 0 2px, transparent 3px 7px, #a5774b77 8px 9px),
+    repeating-linear-gradient(84deg, #69452e 0 4px, #91633d 5px 9px);
+  box-shadow: inset 0 6px 9px #24150e, 0 8px 22px #0c0807aa;
+}
+.basket-canvas { position: absolute !important; inset: 0; }
+.basket-vessel:has(.basket-canvas[data-ready="true"]) .basket-woven { visibility: hidden; }
+.basket-projects {
+  width: min(100% - 2rem, 68rem); margin-inline: auto;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+}
+.basket-project { min-width: 0; }
+.basket-preview { height: 100%; }
+.basket-decoration { display: none; }
+.basket-project .project-card { border-radius: 12px; overflow: hidden; }
+.basket-project .project-copy { padding: clamp(1rem, 2.2vw, 1.85rem); }
+.basket-project .project-meta { color: var(--accent); }
+.basket-project a:focus-visible, .basket-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (min-width: 992px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .basket-stage {
+    --basket-height: 43.35svh;
+    --basket-width: min(60.35vw, 73.95rem);
+    --rim-level: .43;
+    --basket-top: calc(36.5% + (51svh - var(--basket-height)) * var(--rim-level));
+    --rim-y: calc(var(--basket-top) + var(--basket-height) * var(--rim-level));
+    --rim-curve: 0px;
+    height: 100svh; padding-top: calc(var(--header-height) + clamp(.55rem, 2.2vh, 1.5rem));
+    isolation: isolate; overflow: clip;
+    background:
+      radial-gradient(ellipse 41% 28% at 56% 82%, #5a342c88, transparent 95%),
+      radial-gradient(ellipse 55% 80% at 64% 27%, #332531, transparent 78%),
+      #151417;
+  }
+  .basket-stage .basket-heading h2 {
+    font-size: clamp(2.65rem, 5.5vw, min(7.3svh, 5.25rem));
+    font-style: italic;
+  }
+  .basket-stage .basket-hint { position: absolute; top: calc(53svh - var(--header-height)); right: 3%; flex-direction: column; }
+  .basket-stage .basket-vessel {
+    position: absolute; z-index: 2; top: var(--basket-top); left: 50%; margin: 0;
+    transform: translateX(-50%); width: var(--basket-width); height: var(--basket-height);
+  }
+  .basket-stage .basket-shadow {
+    inset: auto 8% 13%; height: 9%;
+    background: radial-gradient(ellipse, #0a0605 28%, #130906c9 58%, transparent 73%);
+    box-shadow: 4vw 1.1vh 2.5vh -1.3vh #c17a415e;
+    filter: blur(9px);
+  }
+  .basket-stage .basket-woven { inset: 43% 4% 16%; border-top-width: 14px; }
+  .basket-stage:has(.basket-canvas[data-ready="true"]) {
+    --rim-level: .446;
+    --rim-curve: calc(var(--basket-height) * .066);
+  }
+  .basket-stage .basket-projects { display: contents; }
+  .basket-stage .basket-project {
+    --clip-drop: 0%;
+    --lift: 0;
+    --focus: 0;
+    --front: 0;
+    z-index: calc(var(--fan-order) + var(--front));
+    --lip: calc(var(--rim-y) + var(--clip-drop));
+    --lip-edge: calc(var(--lip) - var(--rim-curve));
+    --lip-shoulder: calc(var(--lip) - var(--rim-curve) * .20);
+    --lip-side: calc(var(--lip) - var(--rim-curve) * .78);
+    --lip-span: calc(var(--basket-width) * .405);
+    position: absolute; inset: 0;
+    pointer-events: none;
+    /* Follow the projected front rim. The basket underneath stays fully visible. */
+    clip-path: polygon(
+      0 0, 100% 0, 100% var(--lip-edge),
+      calc(50% + var(--lip-span)) var(--lip-edge),
+      calc(50% + var(--lip-span) * .92) var(--lip-side),
+      calc(50% + var(--lip-span) / 2) var(--lip-shoulder),
+      50% var(--lip),
+      calc(50% - var(--lip-span) / 2) var(--lip-shoulder),
+      calc(50% - var(--lip-span) * .92) var(--lip-side),
+      calc(50% - var(--lip-span)) var(--lip-edge),
+      0 var(--lip-edge)
+    );
+  }
+  .basket-stage .basket-preview {
+    position: absolute; top: var(--rim-y); left: 50%;
+    width: min(19.5vw, 34svh, 22rem);
+    height: min(29vw, 43svh, 28rem);
+    --fan-x: calc(var(--basket-width) * var(--fan-offset) * .32);
+    --fan-y: calc(-28% + var(--fan-edge) * 5%);
+    --fan-angle: calc(var(--fan-offset) * 21deg);
+    --fan-scale: calc(1 - var(--fan-edge) * .085);
+    --lift-y: -51%;
+    --focus-y: -6svh;
+    --focus-scale: clamp(1.26, calc(1.5 - var(--fan-edge) * .03), 1.5);
+    transform: perspective(1300px) translate(-50%, -50%)
+      translateX(calc(var(--fan-x) * (1 - var(--lift) * .73 - var(--focus) * .27)))
+      translateY(calc(var(--fan-y) * (1 - var(--lift)) + var(--lift-y) * (var(--lift) - var(--focus)) + var(--focus-y) * var(--focus)))
+      translateZ(calc(var(--focus) * 12px))
+      rotate(calc(var(--fan-angle) * (1 - var(--lift) * .72 - var(--focus) * .28)))
+      scale(calc(var(--fan-scale) * (1 - var(--lift)) + .94 * (var(--lift) - var(--focus)) + var(--focus-scale) * var(--focus)));
+    transform-origin: center;
+  }
+  .basket-stage .basket-project:not([inert]) .basket-preview { pointer-events: auto; }
+  .basket-stage .project-card {
+    display: flex; flex-direction: column;
+    border: 2px solid #d3aa8a;
+    border-radius: clamp(13px, 1.5vw, 24px);
+    background: linear-gradient(155deg, #392942, #1d1924 72%);
+    box-shadow: 0 14px 28px #000c, 0 0 14px #e6a97438;
+  }
+  .basket-stage .basket-project:first-child .project-card { border-color: #ffdbac; box-shadow: 0 0 22px #e698546e, 0 14px 28px #000c; }
+  .basket-stage .project-media { aspect-ratio: auto; flex: 0 0 42%; min-height: 0; }
+  .basket-stage .project-media img { inset: 3%; width: 94%; height: 94%; }
+  .basket-stage .project-copy { min-height: 0; padding: clamp(.55rem, 1.25svh, .95rem); justify-content: flex-start; }
+  .basket-stage .project-meta { margin-bottom: .22rem; font-size: clamp(.53rem, 1.05svh, .72rem); gap: .3rem; }
+  .basket-stage .project-meta svg { width: .75em; height: .75em; }
+  .basket-stage .project-copy h3 { margin-bottom: .35rem; font-size: clamp(1.15rem, 2.55svh, 2rem); }
+  .basket-stage .project-description { margin-bottom: .2rem; font-size: clamp(.68rem, 1.48svh, .94rem); line-height: 1.33; }
+  .basket-stage .project-links a { min-height: 27px; font-size: clamp(.65rem, 1.35svh, .86rem); gap: .35rem; }
+  .basket-stage .project-links svg { width: 1em; height: 1em; }
+  .basket-stage .basket-decoration {
+    display: block; position: absolute; z-index: 20; pointer-events: none;
+    top: calc(var(--rim-y) - .65rem); left: 53%; width: clamp(6.2rem, 10vw, 9.5rem);
+    transform: translateX(-50%) rotate(-5deg);
+  }
+  .basket-ribbon { display: block; position: relative; margin: 0 auto; width: 15%; height: 1rem; border-radius: 30%; background: linear-gradient(100deg, #8d573d, #f8d2a9 55%, #c3926e); box-shadow: 0 2px 5px #24130d; }
+  .basket-ribbon::before, .basket-ribbon::after {
+    content: ''; position: absolute; top: .28rem; width: clamp(1.35rem, 2.1vw, 2.65rem); height: .95rem;
+    border: .29rem solid #d6a987; border-top-color: #f6d0ac; border-radius: 55% 55% 28% 55%;
+    filter: drop-shadow(0 2px 2px #44281b);
+  }
+  .basket-ribbon::before { right: 74%; transform: rotate(-25deg); }
+  .basket-ribbon::after { left: 74%; transform: scaleX(-1) rotate(-25deg); }
+  .basket-tag {
+    display: block; margin: .22rem auto 0; padding: .52rem .24rem; text-align: center;
+    color: #432619; font: 400 clamp(.75rem, 1.35vw, 1.15rem)/1.15 var(--heading);
+    border: 1px solid #e5b28b; border-radius: .42rem;
+    outline: 1px dashed #9b664b; outline-offset: -.28rem;
+    background: linear-gradient(125deg, #e8bd98, #ba8768);
+    box-shadow: 0 4px 8px #25130caa;
+  }
+
+  .basket-controls {
+    position: absolute; z-index: 40; bottom: 9%; left: 50%; transform: translateX(-50%);
+    display: flex;
+  }
+  .basket-controls button {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    background: transparent; border: 0; color: var(--accent);
+  }
+  .basket-controls button span { width: 8px; height: 8px; border: 1px solid; border-radius: 50%; }
+  .basket-controls button:hover span, .basket-controls [aria-current="true"] span { background: currentColor; }
+}
+@media (min-width: 992px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) and ((max-width: 1100px) or (max-height: 760px)) {
+  .basket-stage .project-media.media-driveease { flex-basis: 30%; }
+  .basket-stage .media-driveease + .project-copy { padding-block: .4rem; }
+}
+@media (max-width: 575px) {
+  .basket-projects { grid-template-columns: minmax(0, 1fr); }
+  .basket-vessel { height: 8rem; }
+}

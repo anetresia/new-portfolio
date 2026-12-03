@@ -20,10 +20,6 @@ export default function App() {
           scrollTrigger: { trigger: element, start: 'top 94%', once: true },
         })
       })
-      gsap.fromTo('.timeline-line', { scaleY: 0.2 }, {
-        scaleY: 1, ease: 'none',
-        scrollTrigger: { trigger: '.timeline', start: 'top 88%', end: 'bottom 72%', scrub: true },
-      })
     }, main.current)
     return () => media.revert()
   }, [])

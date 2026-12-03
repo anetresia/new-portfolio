@@ -97,22 +97,16 @@ p { margin: 0 0 1rem; }
 .project-links { margin-top: auto; }
 .project-links a, .back-top { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; }
 
+#journey { padding-block-end: clamp(1.875rem, 4vw, 3.875rem); }
+#journey + #contact { padding-block-start: clamp(1.875rem, 4vw, 3.875rem); }
 .journey-subheading { font-size: clamp(1.65rem, 3vw, 2.35rem); margin: 0 0 1.2rem; }
 .education-card { height: 100%; padding: clamp(1.1rem, 2.5vw, 2rem); border: 1px solid var(--border); border-top-color: var(--border-accent); background: var(--surface); }
 .education-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin-bottom: 1rem; }
 .education-meta span { padding-left: .75rem; border-left: 1px solid var(--border-accent); }
-.education-card h4, .timeline-entry h4 { font-family: var(--heading); font-weight: 400; line-height: 1.16; }
+.education-card h4 { font-family: var(--heading); font-weight: 400; line-height: 1.16; }
 .education-card h4 { font-size: clamp(1.35rem, 2.45vw, 2.1rem); margin: 0 0 .75rem; }
 .education-stream { margin-bottom: .2rem; }
 .education-school { color: var(--muted); margin-bottom: 0; }
-.journey-achievements { margin-top: clamp(2.75rem, 6vw, 5rem); }
-.timeline { position: relative; max-width: 48rem; }
-.timeline ol { list-style: none; padding: 0 0 0 2rem; margin: 0; }
-.timeline-line { position: absolute; inset: .6rem auto .9rem 5px; width: 1px; background: var(--accent); transform-origin: top; }
-.timeline-entry { position: relative; padding: 0 0 2.5rem; }
-.timeline-entry:last-child { padding-bottom: 0; }
-.timeline-entry::before { content: ''; width: 11px; height: 11px; position: absolute; top: .53rem; left: -2rem; background: var(--surface); border: 2px solid var(--accent); border-radius: 50%; }
-.timeline-entry h4 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 .45rem; }
 .cert-list { padding-left: 1.25rem; }
 
 #contact { background: radial-gradient(ellipse at 5% 0%, var(--hero-glow), transparent 64%); }

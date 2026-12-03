@@ -29,4 +29,15 @@
     description: 'A luggage storage application developed collaboratively during a hackathon.',
     url: 'https://hackathon-eosin-tau.vercel.app/', image: 'images/projects/bagnest.webp',
   },
+  {
+    id: 'portfolio', title: 'Interactive 3D Portfolio', category: 'Personal Project',
+    description: 'A personal portfolio featuring an interactive 3D hero and a basket that showcases selected projects.',
+    url: './', image: 'images/projects/portfolio.webp',
+  },
+  {
+    id: 'driveease', title: 'DriveEase', subtitle: 'Vehicle Rental System', category: 'Full Stack Web Application',
+    description: 'A vehicle rental platform that allows users to explore vehicles, select rental dates, view pricing in LKR and submit rental requests online.',
+    technologies: ['React', 'Python', 'FastAPI', 'MySQL'],
+    url: 'https://vehicle-rental-app-two.vercel.app/', image: 'images/projects/driveease.webp',
+  },
 ]

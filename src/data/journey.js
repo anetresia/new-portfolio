@@ -7,7 +7,7 @@ export const education = [
   },
   {
     title: 'Advanced Level (A/L)',
-    year: '2026',
+    year: '2025',
     status: 'Completed',
     stream: 'Arts Stream',
     school: 'J/Mathagal St. Joseph Maha Vidyalayam',
@@ -18,10 +18,4 @@ export const education = [
     status: 'Completed',
     school: 'J/Mathagal St. Joseph Maha Vidyalayam',
   },
-]
-
-export const achievements = [
-  { title: 'YGC Innovation Festival – Volunteering' },
-  { title: 'MindSpring Technical Viva' },
-  { title: 'MindSpring Final Project Presentation', date: 'November 29, 2026', dateTime: '2026-11-29' },
 ]

@@ -1,10 +1,11 @@
-﻿import { ArrowUp, BrainCircuit, ExternalLink, Github, Mail, MapPin, Phone, Users } from 'lucide-react'
-import { Monogram, SocialLinks, Media, Tilt } from '../components/Common'
+import { ArrowUp, BrainCircuit, Mail, MapPin, Phone } from 'lucide-react'
+import { Monogram, SocialLinks, Tilt } from '../components/Common'
 import { profile } from '../data/profile'
-import { projects } from '../data/projects'
 import { skills } from '../data/skills'
-import { achievements, education } from '../data/journey'
+import { education } from '../data/journey'
 import { certifications } from '../data/certifications'
+
+export { Projects } from './Projects'
 
 function Section({ id, title, children }) {
   return <section id={id} className="portfolio-section" aria-labelledby={id + '-title'}>
@@ -45,39 +46,6 @@ export function Skills() {
   </Section>
 }
 
-function ProjectCard({ project }) {
-  const { id, title, category, featured, description, teamSize, url, repo, image } = project
-  return <Tilt className={'project-card ' + (featured ? 'featured' : '')}>
-    <div className={'project-media media-' + id}>
-      <Media path={image} alt={title + ' application screenshot'} placeholder={
-        <div className="project-placeholder" role="img" aria-label={title + ' screenshot placeholder'}>
-          <span aria-hidden="true">{title.charAt(0)}</span>
-        </div>
-      } />
-    </div>
-    <div className="project-copy">
-      <p className="eyebrow project-meta">{category}{teamSize && <span><Users size={15} aria-hidden="true" /> {teamSize} members</span>}</p>
-      <h3>{title}</h3>
-      <p className="project-description">{description}</p>
-      <div className="project-links">
-        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={'View Live Project: ' + title}>View Live Project <ExternalLink size={16} aria-hidden="true" /></a>
-        {repo && <a href={repo} target="_blank" rel="noopener noreferrer" aria-label={title + ' on GitHub'}><Github size={17} aria-hidden="true" /> GitHub</a>}
-      </div>
-    </div>
-  </Tilt>
-}
-
-export function Projects() {
-  const ordered = [...projects].sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)))
-  return <Section id="projects" title="Selected Projects">
-    <div className="row g-4">
-      {ordered.map(project => <div className={project.featured ? 'col-12' : 'col-md-6'} key={project.id} data-reveal>
-        <ProjectCard project={project} />
-      </div>)}
-    </div>
-  </Section>
-}
-
 export function Journey() {
   return <Section id="journey" title="My Journey">
     <section aria-labelledby="education-title">
@@ -92,18 +60,6 @@ export function Journey() {
           </article>
         </li>)}
       </ul>
-    </section>
-    <section className="journey-achievements" aria-labelledby="journey-achievements-title">
-      <h3 id="journey-achievements-title" className="journey-subheading" data-reveal>Achievements</h3>
-      <div className="timeline">
-        <div className="timeline-line" aria-hidden="true" />
-        <ol>
-          {achievements.map(({ title, date, dateTime }) => <li className="timeline-entry" key={title} data-reveal>
-            <h4>{title}</h4>
-            {date && <time className="eyebrow" dateTime={dateTime}>{date}</time>}
-          </li>)}
-        </ol>
-      </div>
     </section>
   </Section>
 }
