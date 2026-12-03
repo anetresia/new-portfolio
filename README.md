@@ -37,7 +37,16 @@ The site uses placeholders until the images are available and shows the CV link 
 
 ## GitHub Pages
 
-The default Vite base, `./`, supports both the user site and a project site. Set the build environment variable `VITE_BASE_PATH` to `/` or `/REPOSITORY_NAME/` to use an explicit base.
+The Vite base is `/new-portfolio/`. The expected Pages URL is `https://anetresia.github.io/new-portfolio/`.
 
-When ready to publish, add the project to the chosen GitHub repository, select **GitHub Actions** as the source under **Settings → Pages**, then run **Deploy portfolio to GitHub Pages** from the **Actions** tab. The workflow is manual and publishes the contents of `dist/`.
+From a Git checkout whose `origin` points to `https://github.com/anetresia/new-portfolio.git`, run these commands when you are ready to publish.
+
+```sh
+npm ci
+npm run deploy
+```
+
+`predeploy` builds the site and `deploy` publishes `dist/` to the `gh-pages` branch on `origin`.
+
+After the branch exists, select **Deploy from a branch** under **Settings → Pages**, choose **gh-pages** and **/(root)**, then save. The **Verify portfolio build** workflow can be run manually to check compilation.
 

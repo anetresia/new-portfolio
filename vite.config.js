@@ -10,7 +10,7 @@ const paths = [profile.portrait, profile.resume, ...projects.map(project => proj
 const manifestId = '\0virtual:portfolio-assets'
 
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || './',
+  base: '/new-portfolio/',
   plugins: [
     react(),
     {
