@@ -1,0 +1,25 @@
+﻿:root {
+  color-scheme: dark;
+  --background: #101012;
+  --surface: #19191d;
+  --surface-soft: #141417;
+  --accent: #d8b49a;
+  --accent-light: #f0d4be;
+  --text: #f5f3f0;
+  --muted: #a5a5ad;
+  --border: #ffffff20;
+  --border-accent: #d8b49a55;
+  --champagne-wash: #d8b49a12;
+  --shadow: #00000052;
+  --hero-glow: #8e67513b;
+  --botanical: #26372e;
+  --sudoku: #292d41;
+  --cake: #442e37;
+  --music: #24352c;
+  --luggage: #3b322b;
+  --ink: #171112;
+  --heading: 'Playfair Display', Georgia, serif;
+  --body: Inter, Arial, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --header-height: 76px;
+}

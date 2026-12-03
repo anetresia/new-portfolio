@@ -1,0 +1,15 @@
+﻿@keyframes brand-enter {
+  from { transform: translateY(5px); opacity: .55; }
+}
+@keyframes scroll-cue {
+  50% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand { animation: brand-enter .55s ease-out both; }
+  .scroll-cue svg { animation: scroll-cue 2.8s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .tilt, .portrait, .project-card:hover .project-media img, .project-card:hover .project-placeholder { transform: none; }
+}
