@@ -40,4 +40,17 @@
     technologies: ['React', 'Python', 'FastAPI', 'MySQL'],
     url: 'https://vehicle-rental-app-two.vercel.app/', image: 'images/projects/driveease.webp',
   },
+  {
+    id: 'uyir', title: 'UYIR', subtitle: 'Blood Donor Finder', category: 'Social Impact Web Application',
+    description: 'An interactive blood donor finder designed to demonstrate donor discovery, blood requests and community support across Sri Lanka using fictional data.',
+    technologies: ['React', 'Bootstrap'],
+    url: 'https://anetresia.github.io/UYIR-Blood-Donor-Finder/',
+    repo: 'https://github.com/anetresia/UYIR-Blood-Donor-Finder',
+    image: 'images/projects/uyir.webp',
+  },
+  {
+    id: 'suvai', title: 'Suvai', subtitle: 'Food Ordering System', category: 'Web Application',
+    description: 'A user-friendly food ordering application that allows customers to browse food categories, explore menus, manage their cart and place orders online.',
+    url: 'https://food-ordering-app-weld-nine.vercel.app/', image: 'images/projects/suvai.webp',
+  },
 ]

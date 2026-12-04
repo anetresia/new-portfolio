@@ -122,6 +122,7 @@
   }
   .basket-stage .basket-project:first-child .project-card { border-color: #ffdbac; box-shadow: 0 0 22px #e698546e, 0 14px 28px #000c; }
   .basket-stage .project-media { aspect-ratio: auto; flex: 0 0 42%; min-height: 0; }
+  .basket-stage .project-media.media-uyir { flex-basis: 34%; }
   .basket-stage .project-media img { inset: 3%; width: 94%; height: 94%; }
   .basket-stage .project-copy { min-height: 0; padding: clamp(.55rem, 1.25svh, .95rem); justify-content: flex-start; }
   .basket-stage .project-meta { margin-bottom: .22rem; font-size: clamp(.53rem, 1.05svh, .72rem); gap: .3rem; }
@@ -166,6 +167,10 @@
 @media (min-width: 992px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) and ((max-width: 1100px) or (max-height: 760px)) {
   .basket-stage .project-media.media-driveease { flex-basis: 30%; }
   .basket-stage .media-driveease + .project-copy { padding-block: .4rem; }
+  .basket-stage .project-media.media-uyir { flex-basis: 24%; }
+  .basket-stage .media-uyir + .project-copy { padding-block: .4rem; }
+  .basket-stage .project-media.media-suvai { flex-basis: 34%; }
+  .basket-stage .media-suvai + .project-copy { padding-block: .4rem; }
 }
 @media (max-width: 575px) {
   .basket-projects { grid-template-columns: minmax(0, 1fr); }
